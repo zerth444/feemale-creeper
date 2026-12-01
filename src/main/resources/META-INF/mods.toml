@@ -11,7 +11,7 @@ logoFile = "logo-space.png"
 logoBlur = false
 authors = "Zerth"
 description = '''
-Adds a slightly smaller pink creeper to the Overworld. She has less health, a gentler blast, and a chance to drop a poppy.
+Adds a slightly smaller pink creeper to the Overworld. She has less health, a gentler blast, and a chance to drop a poppy. Lightning charges her with a pink aura. She appears more often in flower-rich biomes and on full moon nights.
 '''
 
 [[dependencies.feemale_creeper]]

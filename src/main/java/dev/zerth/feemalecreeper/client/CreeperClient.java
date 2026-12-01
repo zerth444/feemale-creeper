@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.entity.CreeperRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.layers.CreeperPowerLayer;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -31,12 +32,17 @@ public final class CreeperClient {
         event.registerShader(
                 new ShaderInstance(event.getResourceProvider(), PinkCreeperRenderTypes.SHADER_ID, DefaultVertexFormat.NEW_ENTITY),
                 PinkCreeperRenderTypes::setShader);
+        event.registerShader(
+                new ShaderInstance(event.getResourceProvider(), PinkCreeperRenderTypes.CHARGE_SHADER_ID, DefaultVertexFormat.NEW_ENTITY),
+                PinkCreeperRenderTypes::setChargeShader);
         CreeperModLogo.registerShader(event);
     }
 
     private static final class PinkCreeperRenderer extends CreeperRenderer {
         private PinkCreeperRenderer(EntityRendererProvider.Context context) {
             super(context);
+            layers.removeIf(CreeperPowerLayer.class::isInstance);
+            addLayer(new PinkCreeperPowerLayer(this, context.getModelSet()));
         }
 
         @Override

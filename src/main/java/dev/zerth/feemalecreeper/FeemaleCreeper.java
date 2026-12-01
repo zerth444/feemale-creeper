@@ -65,6 +65,7 @@ public final class FeemaleCreeper {
         modBus.addListener(this::registerSpawnPlacement);
         modBus.addListener(this::addSpawnEgg);
         MinecraftForge.EVENT_BUS.addListener(this::adjustExplosion);
+        MinecraftForge.EVENT_BUS.addListener(CreeperSpawns::boostFullMoonSpawns);
     }
 
     private void registerAttributes(EntityAttributeCreationEvent event) {
@@ -89,7 +90,7 @@ public final class FeemaleCreeper {
     private void adjustExplosion(ExplosionEvent.Start event) {
         if (event.getExplosion().getDirectSourceEntity() instanceof FemaleCreeperEntity creeper) {
             event.getExplosion().radius = CreeperConfig.EXPLOSION_POWER.get().floatValue()
-                    * (creeper.isPowered() ? 2.0F : 1.0F);
+                    * (creeper.isPowered() ? CreeperConfig.CHARGED_EXPLOSION_MULTIPLIER.get().floatValue() : 1.0F);
         }
     }
 }
