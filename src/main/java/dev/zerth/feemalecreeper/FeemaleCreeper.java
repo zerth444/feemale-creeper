@@ -19,6 +19,7 @@ import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraftforge.event.level.ExplosionEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -65,6 +66,7 @@ public final class FeemaleCreeper {
         modBus.addListener(this::registerSpawnPlacement);
         modBus.addListener(this::addSpawnEgg);
         MinecraftForge.EVENT_BUS.addListener(this::adjustExplosion);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::protectPetAndOwner);
         MinecraftForge.EVENT_BUS.addListener(CreeperSpawns::boostFullMoonSpawns);
     }
 
@@ -88,9 +90,17 @@ public final class FeemaleCreeper {
     }
 
     private void adjustExplosion(ExplosionEvent.Start event) {
-        if (event.getExplosion().getDirectSourceEntity() instanceof FemaleCreeperEntity creeper) {
+        if (event.getExplosion().getDirectSourceEntity() instanceof FemaleCreeperEntity creeper
+                && !creeper.isMiniBlastInProgress()) {
             event.getExplosion().radius = CreeperConfig.EXPLOSION_POWER.get().floatValue()
                     * (creeper.isPowered() ? CreeperConfig.CHARGED_EXPLOSION_MULTIPLIER.get().floatValue() : 1.0F);
+        }
+    }
+
+    private void protectPetAndOwner(ExplosionEvent.Detonate event) {
+        if (event.getExplosion().getDirectSourceEntity() instanceof FemaleCreeperEntity creeper && creeper.isTame()) {
+            var ownerId = creeper.getOwnerUUID();
+            event.getAffectedEntities().removeIf(entity -> entity == creeper || ownerId.equals(entity.getUUID()));
         }
     }
 }

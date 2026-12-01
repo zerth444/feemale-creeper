@@ -4,6 +4,7 @@ import net.minecraftforge.common.ForgeConfigSpec;
 
 final class CreeperConfig {
     static final float DEFAULT_SCALE = 0.90F;
+    static final int MAX_PET_COOLDOWN_TICKS = 1200;
     static final ForgeConfigSpec SPEC;
     static final ForgeConfigSpec.BooleanValue NATURAL_SPAWNING;
     static final ForgeConfigSpec.IntValue SPAWN_WEIGHT;
@@ -16,6 +17,9 @@ final class CreeperConfig {
     static final ForgeConfigSpec.DoubleValue EXPLOSION_POWER;
     static final ForgeConfigSpec.DoubleValue CHARGED_EXPLOSION_MULTIPLIER;
     static final ForgeConfigSpec.DoubleValue POPPY_CHANCE;
+    static final ForgeConfigSpec.DoubleValue TAMING_CHANCE;
+    static final ForgeConfigSpec.DoubleValue PET_MINI_EXPLOSION_POWER;
+    static final ForgeConfigSpec.IntValue PET_BLAST_COOLDOWN_TICKS;
 
     static {
         var builder = new ForgeConfigSpec.Builder();
@@ -46,6 +50,15 @@ final class CreeperConfig {
                 .defineInRange("chargedExplosionMultiplier", 2.0, 1.0, 4.0);
         POPPY_CHANCE = builder.comment("Chance to drop a poppy on death, from 0.0 to 1.0.")
                 .defineInRange("poppyChance", 0.5, 0.0, 1.0);
+        builder.pop();
+
+        builder.push("taming");
+        TAMING_CHANCE = builder.comment("Chance that a wild female creeper accepts a poppy.")
+                .defineInRange("chance", 1.0 / 3.0, 0.0, 1.0);
+        PET_MINI_EXPLOSION_POWER = builder.comment("Power of each of the first four defensive blasts.")
+                .defineInRange("miniExplosionPower", 1.25, 0.8, 2.4);
+        PET_BLAST_COOLDOWN_TICKS = builder.comment("Ticks after a defensive blast before another fuse can start. 20 ticks equal one second.")
+                .defineInRange("blastCooldownTicks", 100, 0, MAX_PET_COOLDOWN_TICKS);
         builder.pop();
 
         SPEC = builder.build();
