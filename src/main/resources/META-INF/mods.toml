@@ -1,0 +1,29 @@
+modLoader = "javafml"
+loaderVersion = "[47,48)"
+license = "MIT"
+
+[[mods]]
+modId = "feemale_creeper"
+version = "${modVersion}"
+displayName = "Feemale Creeper"
+# Forge reserves the header from this transparent image. The client draws the face over it.
+logoFile = "logo-space.png"
+logoBlur = false
+authors = "Zerth"
+description = '''
+Adds a slightly smaller pink creeper to the Overworld. She has less health, a gentler blast, and a chance to drop a poppy.
+'''
+
+[[dependencies.feemale_creeper]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,48)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.feemale_creeper]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1]"
+ordering = "NONE"
+side = "BOTH"
